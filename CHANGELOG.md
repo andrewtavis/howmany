@@ -6,6 +6,17 @@ howmany tries to follow [semantic versioning](https://semver.org/), a MAJOR.MINO
 - MINOR version when we add functionality in a backwards compatible manner
 - PATCH version when we make backwards compatible bug fixes
 
+# howmany v0.3.0
+
+- The project maintenance was switched to Codeberg.
+- Dependencies are now managed with `uv`.
+- `ruff` and `ty` were added as development dependencies for code quality checks.
+- `prek` was added for pre-commit hooks.
+- Unneeded files were removed from the project.
+- SPDX license headers were added to all Python files.
+- A static analysis test of formatting and type checking was added to the project.
+- Function docstrings were updated to match numpydoc standards.
+
 # howmany 0.2.1
 
 - Updated the name of the unit function to make it more succinct.
