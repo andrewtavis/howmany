@@ -1,7 +1,7 @@
 <a id="top"></a>
 
 <div align="center">
-  <a href="https://github.com/andrewtavis/howmany"><img src="https://raw.githubusercontent.com/andrewtavis/howmany/main/.github/resources/logo/howmany_logo_transparent.png" width=545 height=150></a>
+  <a href="https://codeberg.org/andrewtavis/howmany"><img src="https://codeberg.org/andrewtavis/howmany/raw/branch/main/.forgejo/resources/logo/howmany_logo_transparent.png" width=545 height=150></a>
 </div>
 
 <ol></ol>
@@ -9,9 +9,8 @@
 [![pyversions](https://img.shields.io/pypi/pyversions/howmany.svg?logo=python&logoColor=FFD43B&color=306998)](https://pypi.org/project/howmany/)
 [![pypi](https://img.shields.io/pypi/v/howmany.svg?color=4B8BBE)](https://pypi.org/project/howmany/)
 [![pypistatus](https://img.shields.io/pypi/status/howmany.svg)](https://pypi.org/project/howmany/)
-[![license](https://img.shields.io/github/license/andrewtavis/howmany.svg)](https://github.com/andrewtavis/howmany/blob/main/LICENSE.txt)
-[![coc](https://img.shields.io/badge/coc-Contributor%20Covenant-ff69b4.svg)](https://github.com/andrewtavis/howmany/blob/main/.github/CODE_OF_CONDUCT.md)
-[![codestyle](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+[![license](https://img.shields.io/github/license/andrewtavis/howmany.svg)](https://codeberg.org/andrewtavis/howmany/src/branch/main/LICENSE.txt)
+[![coc](https://img.shields.io/badge/coc-Contributor%20Covenant-ff69b4.svg)](https://codeberg.org/andrewtavis/howmany/src/branch/main/.forgejo/CODE_OF_CONDUCT.md)
 
 ### Wikidata powered comparisons
 
@@ -25,23 +24,47 @@ Of note is that howmany can also do unit (ex: m <-> km) and dimension (ex: area 
 
 ## Contents
 
+- [Maintenance](#maintenance)
 - [Installation](#installation)
-- [Environment Setup](#environment-setup)
 - [Examples](#examples)
+- [Development environment](#development-environment)
 - [To-Do](#to-do)
+
+# Maintenance
+
+`howmany` is maintained at [codeberg.org/andrewtavis/howmany](https://codeberg.org/andrewtavis/howmany). Please visit this remote repository for issues and pull requests.
 
 # Installation
 
-howmany can be downloaded from PyPI via pip or sourced directly from this repository:
+`howmany` is available for installation via [uv](https://docs.astral.sh/uv/) (recommended) or [pip](https://pypi.org/project/howmany/).
+
+### For Users
 
 ```bash
+# Using uv (recommended - fast, Rust-based installer):
+uv pip install howmany
+
+# Or using pip:
 pip install howmany
 ```
 
+### For Development Build
+
 ```bash
-git clone https://github.com/andrewtavis/howmany.git
+git clone https://codeberg.org/andrewtavis/howmany.git
+# git clone https://codeberg.org/<your-username>/howmany.git
 cd howmany
-python setup.py install
+
+# With uv (recommended):
+uv sync --all-groups  # install all dependencies
+source .venv/bin/activate  # activate venv (macOS/Linux)
+# .venv\Scripts\activate  # activate venv (Windows)
+
+# Or with pip:
+python -m venv .venv  # create virtual environment
+source .venv/bin/activate  # activate venv (macOS/Linux)
+# .venv\Scripts\activate  # activate venv (Windows)
+pip install -e .
 ```
 
 ```python
@@ -50,53 +73,9 @@ import howmany
 
 <sub><a href="#top">Back to top.</a></sub>
 
-# Environment Setup
-
-The development environment for howmany can be installed via the following steps:
-
-1. [Fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo) the [howmany repo](https://github.com/andrewtavis/howmany), clone your fork, and configure the remotes:
-
-> [!NOTE]
->
-> <details><summary>Consider using SSH</summary>
->
-> <p>
->
-> Alternatively to using HTTPS as in the instructions below, consider SSH to interact with GitHub from the terminal. SSH allows you to connect without a user-pass authentication flow.
->
-> To run git commands with SSH, remember then to substitute the HTTPS URL, `https://github.com/...`, with the SSH one, `git@github.com:...`.
->
-> - e.g. Cloning now becomes `git clone git@github.com:<your-username>/howmany.git`
->
-> GitHub also has their documentation on how to [Generate a new SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) 🔑
->
-> </p>
-> </details>
-
-```bash
-# Clone your fork of the repo into the current directory.
-git clone https://github.com/<your-username>/howmany.git
-# Navigate to the newly cloned directory.
-cd howmany
-# Assign the original repo to a remote called "upstream".
-git remote add upstream https://github.com/andrewtavis/howmany.git
-```
-
-- Now, if you run `git remote -v` you should see two remote repositories named:
-  - `origin` (forked repository)
-  - `upstream` (howmany repository)
-
-2. Use [Anaconda](https://www.anaconda.com/) to create the local development environment within your howmany directory:
-
-   ```bash
-   conda env create -f environment.yml
-   ```
-
-<sub><a href="#top">Back to top.</a></sub>
-
 # Examples
 
-See the [example Jupyter notebook](https://github.com/andrewtavis/howmany/tree/main/examples/howmany_examples.ipynb) for full examples.
+See the [example Jupyter notebook](https://codeberg.org/andrewtavis/howmany/src/branch/main/examples/howmany_examples.ipynb) for full examples.
 
 ```py
 import howmany
@@ -211,16 +190,92 @@ plt.show()
 ```
 
 <div align="center">
-  <a href="https://raw.githubusercontent.com/andrewtavis/howmany/main/examples/output_images/bar_german_states_by_saarland_area.png"><img src="https://raw.githubusercontent.com/andrewtavis/howmany/main/examples/output_images/bar_german_states_by_saarland_area.png" width=618 height=335></a>
+  <a href="https://codeberg.org/andrewtavis/poli-sci-kit/raw/branch/main/examples/output_images/bar_german_states_by_saarland_area.png"><img src="https://codeberg.org/andrewtavis/poli-sci-kit/raw/branch/main/examples/output_images/bar_german_states_by_saarland_area.png" width=618 height=335></a>
 </div>
+
+<sub><a href="#top">Back to top.</a></sub>
+
+# Development environment
+
+Please follow the steps below to set up your development environment for howmany contributions.
+
+### Clone repository
+
+```bash
+# Clone your fork of the repo into the current directory.
+git clone https://codeberg.org/<your-username>/howmany.git
+# Navigate to the newly cloned directory.
+cd howmany
+# Assign the original repo to a remote called "upstream".
+git remote add upstream https://codeberg.org/andrewtavis/howmany.git
+```
+
+- Now, if you run `git remote -v` you should see two remote repositories named:
+  - `origin` (forked repository)
+  - `upstream` (howmany repository)
+
+### Environment
+
+Create a virtual environment for howmany (Python `>=3.12`), activate it and install dependencies.
+
+> [!NOTE]
+> First, install `uv` if you don't already have it by following the [official installation guide](https://docs.astral.sh/uv/getting-started/installation/).
+
+#### uv venv
+
+```bash
+uv sync --all-groups  # create .venv and install all dependencies from uv.lock
+
+# Unix or macOS:
+source .venv/bin/activate
+
+# Windows:
+.venv\Scripts\activate.bat # .venv\Scripts\activate.ps1 (PowerShell)
+```
+
+#### Conda
+
+Download [Anaconda](https://www.anaconda.com/download) if you don't have it installed already.
+
+```bash
+conda env create --file environment.yaml
+conda activate howmany-dev
+uv pip install -r <(uv export --format requirements-txt)  # install all dependencies from uv.lock
+```
+
+> [!NOTE]
+> If you change dependencies in `pyproject.toml`, regenerate the lock file with the following command:
+>
+> ```bash
+> uv lock  # refresh uv.lock for reproducible installs
+> ```
+
+### pre-commit
+
+After activating the virtual environment, set up [prek](https://prek.j178.dev/) for pre-commit hooks by running:
+
+```bash
+# In the project root:
+prek install
+
+# Then test the pre-commit hooks to see how it works:
+uv run prek run --all-files
+```
+
+> [!NOTE]
+> If you are having issues with prek and want to send along your changes regardless, you can ignore the pre-commit hooks via the following:
+>
+> ```bash
+> git commit --no-verify -m "COMMIT_MESSAGE"
+> ```
 
 <sub><a href="#top">Back to top.</a></sub>
 
 # To-Do
 
-Please see the [contribution guidelines](https://github.com/andrewtavis/howmany/blob/main/CONTRIBUTING.md) if you are interested in contributing to this project. Work that is in progress or could be implemented includes:
+Please see the [contribution guidelines](https://codeberg.org/andrewtavis/poli-sci-kit/src/branch/main/CONTRIBUTING.md) if you are interested in contributing to this project. Work that is in progress or could be implemented includes:
 
-- Expand the unit conversion process in [utils.py](https://github.com/andrewtavis/howmany/blob/main/src/howmany/utils.py)
+- Expand the unit conversion process in [utils.py](https://codeberg.org/andrewtavis/poli-sci-kit/src/branch/main/src/howmany/utils.py)
 - Keep requests below the [Wikidata REST API](https://www.wikidata.org/wiki/Wikidata:REST_API) rate limit in `howmany.compare()`
 - Other suggestions welcome!
 
@@ -230,7 +285,7 @@ Please see the [contribution guidelines](https://github.com/andrewtavis/howmany/
 
 <div align="center">
   <br>
-  <a href="https://www.wikidata.org/"><img height="175" src="https://raw.githubusercontent.com/andrewtavis/howmany/main/.github/resources/images/wikidata_logo.png" alt="Wikidata"></a>
+  <a href="https://www.wikidata.org/"><img height="175" src="https://codeberg.org/andrewtavis/howmany/raw/branch/main/.forgejo/resources/images/wikidata_logo.png" alt="Wikidata"></a>
   <br>
 </div>
 

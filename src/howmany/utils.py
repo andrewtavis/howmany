@@ -1,18 +1,7 @@
+# SPDX-License-Identifier: BSD-3-Clause
 """
-Utils
------
-
 Utility functions for accessing Wikidata's data with howmany.
-
-Contents
---------
-    float_to_str,
-    _wd_rest_api_get_request,
-    get_wd_ent_label,
-    get_wd_ent_prop_unit,
-    get_wd_ent_prop_amount
 """
-
 
 import decimal
 from functools import reduce
@@ -21,9 +10,7 @@ import requests
 
 pid_dimension_resolve_dict = {"P2046": ["P2043", "P2049"]}
 
-base_unit_ratio_dict = {
-    "square kilometre": {"metre": 1000, "centimetre": 100000}
-}
+base_unit_ratio_dict = {"square kilometre": {"metre": 1000, "centimetre": 100000}}
 
 inv_base_unit_ratio_dict = {}
 for u, rs in base_unit_ratio_dict.items():
@@ -37,7 +24,7 @@ unit_ratio_dict = base_unit_ratio_dict | inv_base_unit_ratio_dict
 
 def float_to_str(f: float, precision: int = 20):
     """
-    Converts a float into a long decimal string with a given precision.
+    Convert a float into a long decimal string with a given precision.
 
     Parameters
     ----------
@@ -49,8 +36,8 @@ def float_to_str(f: float, precision: int = 20):
 
     Returns
     -------
-        f_string : str
-            The original float formatted as a long decimal string.
+    str
+        The original float formatted as a long decimal string.
     """
     ctx = decimal.Context()
     ctx.prec = precision
@@ -60,9 +47,9 @@ def float_to_str(f: float, precision: int = 20):
     return format(f_string, "f")
 
 
-def _wd_rest_api_get_request(qid: str, term: str = None):
+def _wd_rest_api_get_request(qid: str, term: str = ""):
     """
-    Executes a get request against the Wikidata REST API.
+    Execute a get request against the Wikidata REST API.
 
     Parameters
     ----------
@@ -74,6 +61,7 @@ def _wd_rest_api_get_request(qid: str, term: str = None):
 
     Returns
     -------
+    dict
         The JSON request value for the given item id and term.
     """
     api_endpoint = "https://www.wikidata.org/w/rest.php/wikibase/v0"
@@ -101,6 +89,7 @@ def get_wd_ent_label(qid: str, iso: str = "en"):
 
     Returns
     -------
+    str
         The label for the given Wikidata QID data and language iso code.
     """
     try:
@@ -126,6 +115,7 @@ def get_wd_ent_prop_unit(qid: str, pid: str):
 
     Returns
     -------
+    str
         The unit for the given Wikidata QID data and property identifier.
     """
     return get_wd_ent_label(
@@ -136,7 +126,7 @@ def get_wd_ent_prop_unit(qid: str, pid: str):
     )
 
 
-def get_wd_ent_prop_amount(qid: str, pid: str, unit: str = None):
+def get_wd_ent_prop_amount(qid: str, pid: str, unit: str = ""):
     """
     Find the value amount for the given Wikidata entity data.
 
@@ -153,6 +143,7 @@ def get_wd_ent_prop_amount(qid: str, pid: str, unit: str = None):
 
     Returns
     -------
+    int | float
         The amount for the given Wikidata QID data and property identifier.
     """
     error_msg = (

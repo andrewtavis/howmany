@@ -1,7 +1,5 @@
+# SPDX-License-Identifier: BSD-3-Clause
 """
-Compare
--------
-
 A function for finding how many of an entity will fit inside another.
 """
 
@@ -13,13 +11,13 @@ from howmany.utils import (
 
 
 def compare(
-    containers: str | list = None,
-    container_amounts: int | list = None,
-    container_units: str | list = None,
-    entities: str | list = None,
-    entity_amounts: int |list = None,
-    entity_units: str | list = None,
-    pid: str = None,
+    containers: str | list = "",
+    container_amounts: int | list = 0,
+    container_units: str | list = "",
+    entities: str | list = "",
+    entity_amounts: int | list = 0,
+    entity_units: str | list = "",
+    pid: str = "",
     iso: str = "en",
 ):
     """
@@ -27,25 +25,25 @@ def compare(
 
     Parameters
     ----------
-        containers : str or list of strings (default=None)
+        containers : str or list of strings
             The QIDs or labels of the numerators of the desired ratios.
 
-        container_amounts : int or list of ints (default=None)
+        container_amounts : int or list of ints
             Amounts for containers provided directly and not referenced from Wikidata.
 
-        container_units : str or list of strings (default=None)
+        container_units : str or list of strings
             Units for container amounts provided directly and not referenced from Wikidata.
 
-        entities : str or list of strings (default=None)
+        entities : str or list of strings
             The QIDs or labels of the denominators of the desired ratios.
 
-        entity_amounts : int or list of ints (default=None)
+        entity_amounts : int or list of ints
             Amounts for entities provided directly and not referenced from Wikidata.
 
-        entity_units : str or list of strings (default=None)
+        entity_units : str or list of strings
             Units for entity amounts provided directly and not referenced from Wikidata.
 
-        pid : str (default=None)
+        pid : str
             The property identifier for a comparison that should be made.
 
         iso : str (default=en)
@@ -53,8 +51,8 @@ def compare(
 
     Returns
     -------
-        ratios_dict : dict
-            A dictionary of entity and container labels and their ratios for the property.
+    dict
+        A dictionary of entity and container labels and their ratios for the property.
     """
     error_msg = (
         "There is a mismatch between the given units and what can be found on Wikidata."
@@ -64,10 +62,18 @@ def compare(
     entities = [entities] if isinstance(entities, str) else entities
 
     if container_amounts is not None:
-        assert container_units is not None, "Please provide units for the `container_amounts` argument."
+        assert container_units is not None, (
+            "Please provide units for the `container_amounts` argument."
+        )
 
-        container_amounts = [container_amounts] if isinstance(container_amounts, int) else container_amounts
-        container_units = [container_units] if isinstance(container_units, str) else container_units
+        container_amounts = (
+            [container_amounts]
+            if isinstance(container_amounts, int)
+            else container_amounts
+        )
+        container_units = (
+            [container_units] if isinstance(container_units, str) else container_units
+        )
 
         try:
             entity_amounts = [
@@ -82,9 +88,13 @@ def compare(
         entity_labels = [get_wd_ent_label(qid=e, iso=iso) for e in entities]
 
     elif entity_amounts is not None:
-        assert entity_units is not None, "Please provide units for the `entity_amounts` argument."
+        assert entity_units is not None, (
+            "Please provide units for the `entity_amounts` argument."
+        )
 
-        entity_amounts = [entity_amounts] if isinstance(entity_amounts, int) else entity_amounts
+        entity_amounts = (
+            [entity_amounts] if isinstance(entity_amounts, int) else entity_amounts
+        )
         entity_units = [entity_units] if isinstance(entity_units, str) else entity_units
 
         try:
@@ -101,11 +111,11 @@ def compare(
 
     else:
         try:
-            container_units = [
-                get_wd_ent_prop_unit(qid=c, pid=pid) for c in containers
-            ]
+            container_units = [get_wd_ent_prop_unit(qid=c, pid=pid) for c in containers]
 
-            container_amounts = [get_wd_ent_prop_amount(qid=c, pid=pid) for c in containers]
+            container_amounts = [
+                get_wd_ent_prop_amount(qid=c, pid=pid) for c in containers
+            ]
             entity_amounts = [
                 get_wd_ent_prop_amount(qid=e, pid=pid, unit=container_units[i])
                 for i, e in enumerate(entities)

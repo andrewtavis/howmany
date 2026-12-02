@@ -1,1 +1,1 @@
-from howmany.compare import compare  # function call howmany.compare()
+from howmany.compare import compare as compare  # function call howmany.compare()
