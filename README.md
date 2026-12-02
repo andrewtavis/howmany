@@ -190,7 +190,7 @@ plt.show()
 ```
 
 <div align="center">
-  <a href="https://codeberg.org/andrewtavis/poli-sci-kit/raw/branch/main/examples/output_images/bar_german_states_by_saarland_area.png"><img src="https://codeberg.org/andrewtavis/poli-sci-kit/raw/branch/main/examples/output_images/bar_german_states_by_saarland_area.png" width=618 height=335></a>
+  <a href="https://codeberg.org/andrewtavis/howmany/raw/branch/main/examples/output_images/bar_german_states_by_saarland_area.png"><img src="https://codeberg.org/andrewtavis/howmany/raw/branch/main/examples/output_images/bar_german_states_by_saarland_area.png" width=618 height=335></a>
 </div>
 
 <sub><a href="#top">Back to top.</a></sub>
@@ -273,9 +273,9 @@ uv run prek run --all-files
 
 # To-Do
 
-Please see the [contribution guidelines](https://codeberg.org/andrewtavis/poli-sci-kit/src/branch/main/CONTRIBUTING.md) if you are interested in contributing to this project. Work that is in progress or could be implemented includes:
+Please see the [contribution guidelines](https://codeberg.org/andrewtavis/howmany/src/branch/main/CONTRIBUTING.md) if you are interested in contributing to this project. Work that is in progress or could be implemented includes:
 
-- Expand the unit conversion process in [utils.py](https://codeberg.org/andrewtavis/poli-sci-kit/src/branch/main/src/howmany/utils.py)
+- Expand the unit conversion process in [utils.py](https://codeberg.org/andrewtavis/howmany/src/branch/main/src/howmany/utils.py)
 - Keep requests below the [Wikidata REST API](https://www.wikidata.org/wiki/Wikidata:REST_API) rate limit in `howmany.compare()`
 - Other suggestions welcome!
 
